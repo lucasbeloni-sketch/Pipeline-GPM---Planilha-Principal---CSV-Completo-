@@ -587,7 +587,7 @@ def formula_be(row: int, valor_be: str) -> str:
 
 def formulas_derivadas_an_ap_ar(row: int) -> list[str]:
     return [
-        f'=IF(B{row}="";"";IFERROR(AL{row}/AM{row};0))',
+        f'=IFERROR(IF(B{row}="";"";SUMIFS($AL$6:$AL;$B$6:$B;B{row};$G$6:$G;G{row})/AM{row});0)',
         f'=IF(B{row}="";"";IFERROR(AO{row}/AL{row};0))',
         f'=IF(B{row}="";"";IFERROR(AQ{row}/AM{row};0))',
     ]

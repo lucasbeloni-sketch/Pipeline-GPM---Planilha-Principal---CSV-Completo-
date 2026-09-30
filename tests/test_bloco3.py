@@ -74,7 +74,7 @@ def test_formulas_j_l():
 
 def test_formulas_derivadas_an_ap_ar():
     an, ap, ar = b3.formulas_derivadas_an_ap_ar(7)
-    assert an == '=IF(B7="";"";IFERROR(AL7/AM7;0))'
+    assert an == '=IFERROR(IF(B7="";"";SUMIFS($AL$6:$AL;$B$6:$B;B7;$G$6:$G;G7)/AM7);0)'
     assert ap == '=IF(B7="";"";IFERROR(AO7/AL7;0))'
     assert ar == '=IF(B7="";"";IFERROR(AQ7/AM7;0))'
 
